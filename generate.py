@@ -17,7 +17,7 @@ NAV = [
     ("contact.html", "Contact"),
 ]
 
-def head(title, description, slug, canonical_path):
+def head(title, description, slug, canonical_path, extra_head=""):
     ga_snippet = ""
     if GA_ID and "XXXX" not in GA_ID:
         # GA4 only loads after the visitor accepts cookies (consent.js, Consent Mode v2)
@@ -34,7 +34,7 @@ def head(title, description, slug, canonical_path):
     if GSC_VERIFY and "PLACEHOLDER" not in GSC_VERIFY:
         gsc_meta = f'\n  <meta name="google-site-verification" content="{GSC_VERIFY}" />'
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,8 +46,17 @@ def head(title, description, slug, canonical_path):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{DOMAIN}/{canonical_path}">
 <meta property="og:site_name" content="{SITE}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{DOMAIN}/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark Shadow Journeys — UK specialist in ethical dark tourism">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23a8402f'/%3E%3C/svg%3E">
+<meta name="twitter:image" content="{DOMAIN}/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0c0e">{extra_head}
 <link rel="stylesheet" href="styles.css">{gsc_meta}{ga_snippet}{schema}
 </head>
 """
@@ -116,8 +125,8 @@ def footer_html():
 </html>
 """
 
-def page(slug, title, description, active_nav, body_html):
-    html = head(title, description, slug, slug) + "<body>\n" + nav_html(active_nav) + body_html + footer_html()
+def page(slug, title, description, active_nav, body_html, extra_head=""):
+    html = head(title, description, slug, slug, extra_head) + "<body>\n" + nav_html(active_nav) + body_html + footer_html()
     with open(os.path.join(ROOT, slug), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", slug)
@@ -643,5 +652,25 @@ privacy_body = """
 </section>
 """
 page("privacy.html", f"Privacy & Cookies | {SITE}", "How Dark Shadow Journeys handles your personal data and cookies.", "", privacy_body)
+
+# ---------- 404 ----------
+# Vercel serves 404.html (with a real 404 status) for any missing path.
+# <base href="/"> keeps the relative links and styles working at any depth.
+notfound_body = """
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Error 404</span>
+    <h1>This page isn&rsquo;t here</h1>
+    <p class="lead">The link may be old, or the page may have moved. These will take you back into the site.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="destinations.html">Explore destinations</a>
+      <a class="btn btn-outline" href="index.html">Go to the homepage</a>
+    </div>
+    <p class="lead" style="margin-top:28px;">Looking for something specific? Email <a href="mailto:darkshadowjourneys@protonmail.com">darkshadowjourneys@protonmail.com</a> and we&rsquo;ll point you to it.</p>
+  </div>
+</section>
+"""
+page("404.html", f"Page not found | {SITE}", "This page could not be found on Dark Shadow Journeys.", "", notfound_body,
+     extra_head='\n<base href="/">\n<meta name="robots" content="noindex">')
 
 print("ALL PAGES GENERATED")
