@@ -28,7 +28,7 @@ def head(title, description, slug, canonical_path, extra_head=""):
     if slug in ("index.html", "contact.html"):
         schema = """
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TravelAgency","name":"Dark Shadow Journeys","url":"https://www.darkshadowjourneys.com/","email":"darkshadowjourneys@protonmail.com","parentOrganization":{"@type":"Organization","name":"LineaWest"},"address":{"@type":"PostalAddress","streetAddress":"Blackpool Enterprise Centre, 291-305 Lytham Road","addressLocality":"Blackpool","postalCode":"FY4 1EW","addressCountry":"GB"}}
+{"@context":"https://schema.org","@type":"TravelAgency","name":"Dark Shadow Journeys","url":"https://www.darkshadowjourneys.com/","email":"hello@darkshadowjourneys.com","parentOrganization":{"@type":"Organization","name":"LineaWest"},"address":{"@type":"PostalAddress","streetAddress":"Blackpool Enterprise Centre, 291-305 Lytham Road","addressLocality":"Blackpool","postalCode":"FY4 1EW","addressCountry":"GB"}}
 </script>"""
     gsc_meta = ""
     if GSC_VERIFY and "PLACEHOLDER" not in GSC_VERIFY:
@@ -109,7 +109,7 @@ def footer_html():
         <h4>Get In Touch</h4>
         <ul>
           <li><a href="contact.html">Enquire</a></li>
-          <li><a href="mailto:darkshadowjourneys@protonmail.com">darkshadowjourneys@protonmail.com</a></li>
+          <li><a href="mailto:hello@darkshadowjourneys.com">hello@darkshadowjourneys.com</a></li>
           <li><address class="footer-address">Dark Shadow Journeys &middot; part of the LineaWest group<br>Blackpool Enterprise Centre, 291-305 Lytham Road, Blackpool, FY4 1EW</address></li>
         </ul>
       </div>
@@ -581,7 +581,7 @@ contact_body = f"""
       </div>
       <div><label for="message">Tell us about the journey you have in mind</label><textarea id="message" name="message" required></textarea></div>
       <button class="btn btn-primary" type="submit" style="border:none;cursor:pointer;justify-self:start;">Send Enquiry</button>
-      <p class="form-note">Pressing Send opens your own email app with your enquiry filled in, addressed to darkshadowjourneys@protonmail.com. Nothing is stored on this website. We typically reply within one working day. See our <a href="privacy.html">privacy policy</a>.</p>
+      <p class="form-note">Pressing Send opens your own email app with your enquiry filled in, addressed to hello@darkshadowjourneys.com. Nothing is stored on this website. We typically reply within one working day. See our <a href="privacy.html">privacy policy</a>.</p>
     </form>
     <div>
       <div class="postal">
@@ -609,7 +609,7 @@ privacy_body = """
 <section>
   <div class="wrap prose" style="max-width:760px;">
     <h2>Who we are</h2>
-    <p>Dark Shadow Journeys is run by Ao Sato, trading as Dark Shadow Journeys, part of the LineaWest group, of Blackpool Enterprise Centre, 291-305 Lytham Road, Blackpool, FY4 1EW, United Kingdom. We are the data controller for personal data processed through this website. Contact: <a href="mailto:darkshadowjourneys@protonmail.com">darkshadowjourneys@protonmail.com</a>.</p>
+    <p>Dark Shadow Journeys is run by Ao Sato, trading as Dark Shadow Journeys, part of the LineaWest group, of Blackpool Enterprise Centre, 291-305 Lytham Road, Blackpool, FY4 1EW, United Kingdom. We are the data controller for personal data processed through this website. Contact: <a href="mailto:hello@darkshadowjourneys.com">hello@darkshadowjourneys.com</a>.</p>
 
     <h2>What we collect</h2>
     <p><strong>Enquiries.</strong> The contact form does not send anything to this website. Pressing Send opens your own email app; if you send that email we receive your name, email address and whatever you write about your trip. We use it only to reply and plan your journey.</p>
@@ -644,7 +644,7 @@ privacy_body = """
     <p>Enquiry emails: up to 2 years after our last contact, unless you book (booking records are kept for 6 years for tax and legal reasons). Google Analytics data: 14 months.</p>
 
     <h2>Your rights</h2>
-    <p>You can ask to access, correct or delete your personal data, restrict or object to its use, move it, or withdraw consent. Email <a href="mailto:darkshadowjourneys@protonmail.com">darkshadowjourneys@protonmail.com</a> (or write to us at Blackpool Enterprise Centre, 291-305 Lytham Road, Blackpool, FY4 1EW) and we will reply within one month. You can also complain to the Information Commissioner&rsquo;s Office at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+    <p>You can ask to access, correct or delete your personal data, restrict or object to its use, move it, or withdraw consent. Email <a href="mailto:hello@darkshadowjourneys.com">hello@darkshadowjourneys.com</a> (or write to us at Blackpool Enterprise Centre, 291-305 Lytham Road, Blackpool, FY4 1EW) and we will reply within one month. You can also complain to the Information Commissioner&rsquo;s Office at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
 
     <h2>Children</h2>
     <p>This site is for adults planning travel. We do not knowingly collect personal data from children under 13.</p>
@@ -666,7 +666,7 @@ notfound_body = """
       <a class="btn btn-primary" href="destinations.html">Explore destinations</a>
       <a class="btn btn-outline" href="index.html">Go to the homepage</a>
     </div>
-    <p class="lead" style="margin-top:28px;">Looking for something specific? Email <a href="mailto:darkshadowjourneys@protonmail.com">darkshadowjourneys@protonmail.com</a> and we&rsquo;ll point you to it.</p>
+    <p class="lead" style="margin-top:28px;">Looking for something specific? Email <a href="mailto:hello@darkshadowjourneys.com">hello@darkshadowjourneys.com</a> and we&rsquo;ll point you to it.</p>
   </div>
 </section>
 """
