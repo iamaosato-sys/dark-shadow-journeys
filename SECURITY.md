@@ -63,3 +63,23 @@ Checked 19 Nov 2026. This is a static site: no database, no logins, no payments.
 | 7. Payment webhooks verified | N/A: no payments |
 
 If this site ever gains a database, login, AI calls, a form backend or payments, every door above must be re-checked before launch.
+
+## SEO core-update checklist (added 8 Dec 2026, Google December 2026 core update)
+Google pre-announced the December 2026 core update on 24 Nov 2026; it starts some time in December, date not given, and 2026 core updates took 12-14 days. Run this before every core update and re-check 7+ days after it finishes.
+
+1. Benchmark clicks: record 28-day clicks, impressions, CTR, position (whole site + top pages) from Search Console before the rollout. Compare the week after it completes with the week before it started.
+2. Rollout dates: write the start and end dates here from the Google Search Status Dashboard (status.search.google.com) and add a Search Console annotation on both days.
+3. Thin pages: no placeholder text, no near-duplicate town/location pages (>80% same words), no empty index pages. Merge into one stronger page with a 301, or noindex/unpublish until written.
+4. First-hand proof on key pages: real photos of real jobs, named owner/author with credentials, real reviews (never invented), dates and specifics only we could know.
+5. Internal links to money pages: homepage and top-click pages link to the page that earns (quote form, booking, add-your-business) with descriptive anchor text; every page reachable in 3 clicks; links use the canonical URL form.
+6. Crawl errors: Search Console > Pages. Fix 404s that had value (301 to nearest page), check every noindex/robots block is deliberate, one URL form per page (canonical = sitemap = internal links), then Validate fix.
+7. AI Overview citations: check Search Console > Performance > Generative AI report monthly, plus manual checks of the top 5 queries in Google AI Mode / ChatGPT / Perplexity (geo-doctor skill). Log cited / not cited.
+
+### Status for this site (8 Dec 2026)
+1. Benchmark (28 days to 6 Dec 2026): 2 clicks, 21 impressions, 9.5% CTR, avg position 7.7. Top page /about.html 2/13. DONE
+2. Rollout dates: start ____ end ____. OPEN
+3. Thin pages: none flagged in Search Console. Recheck journal/guide pages for length before adding more. OK
+4. First-hand proof: add real trip photos/first-hand notes where Ao has been; no invented traveller reviews. OPEN
+5. Internal links: check guides link to /contact.html (enquiry page). OK
+6. Crawl errors: only 3 "Page with redirect" (.co.uk/www variants, deliberate). OK
+7. AI Overview citations: check Generative AI report monthly. OPEN
